@@ -1,5 +1,5 @@
 import { useState } from "react";
-export default function Book({title, author, image, progress, finishedDate, valoration}) {
+export default function Book({title, author, image, progress, finishedDate, valoration, eliminarLibro}) {
 
 
 const[bookProgress, setBookProgress] = useState(progress); 
@@ -17,6 +17,12 @@ else if(progress ===  'finished') {
 buttonText = 'Start Reading'
 
 }
+const handleEliminarLibro = () => { 
+const confirmar = window.confirm("Estas seguro que quieres eliminar este libro?")
+  if(confirmar) { 
+    eliminarLibro(title); 
+  }
+}
 
 
 
@@ -29,7 +35,7 @@ return(
 
 <p>💫Valoration: {valoration}</p>
 
-
+<button onClick={handleEliminarLibro}>🚮</button>
 </div>
 )
 

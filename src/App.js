@@ -42,6 +42,10 @@ return;
   setShowForm(false); 
 };
 
+function eliminarLibro(titulo){ 
+ setBooks (books.filter(book => book.title !== titulo)); 
+}
+
 
   return (
 
@@ -77,7 +81,7 @@ return;
         <Route path="/" element={<Home />} />
         <Route path="/challenge" element={<Challenge />} />
         <Route path = "/rankings" element={<Ranking/>} />
-        <Route path = "/MyBooks" element = {<MyBooks books={books}/>}/>      </Routes>
+        <Route path = "/MyBooks" element = {<MyBooks books={books} eliminarLibro={eliminarLibro}/>}/>      </Routes>
     </BrowserRouter>
   );
 }

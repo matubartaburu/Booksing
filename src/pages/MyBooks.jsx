@@ -1,5 +1,6 @@
 import Book from "../components/Books.jsx";
-function MyBooks({books}) { 
+function MyBooks({books, eliminarLibro}) { 
+
 return(
 <div> 
     { books.map((book, i) => (
@@ -11,7 +12,11 @@ return(
         progress= {book.progress}
         valoration={book.valoration}
         finishedDate={book.finishedDate}
-    /> ))} 
+        eliminarLibro= {eliminarLibro}
+        
+    />
+  
+    ))} 
 
       </div>
   );
