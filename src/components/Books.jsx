@@ -1,7 +1,6 @@
 import { useState } from "react";
-export default function Book({title, author, image, progress, finishedDate, valoration, eliminarLibro}) {
-
-
+import { deleteBook } from "../services/booksService";
+export default function Book({title, author, published, image, progress, finishedDate, valoration, eliminarLibro}) {
 const[bookProgress, setBookProgress] = useState(progress); 
 
 let buttonText = ""
@@ -35,7 +34,6 @@ return(
 
 <p>💫Valoration: {valoration}</p>
 
-<button onClick={handleEliminarLibro}>🚮</button>
 </div>
 )
 
